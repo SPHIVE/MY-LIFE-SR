@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SR Forever Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(circle at top,#ff4d88,#4b0082);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+.hidden{display:none}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:22px;
+    animation:float 6s linear infinite;
+    opacity:.7;
+}
+@keyframes float{
+    to{transform:translateY(-120vh)}
+}
+
+/* Login */
+.login{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+input{
+    padding:12px;
+    margin:8px;
+    border-radius:20px;
+    border:none;
+    width:220px;
+    text-align:center;
+}
+
+/* SR Heading */
+.sr{
+    font-size:90px;
+    font-weight:900;
+    background:linear-gradient(45deg,#ffd700,#ff1493,#00ffff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.box{
+    background:rgba(255,255,255,.15);
+    padding:25px;
+    margin:20px auto;
+    max-width:900px;
+    border-radius:25px;
+    box-shadow:0 0 30px rgba(255,0,150,.6);
+}
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff0066;
+    color:white;
+    margin:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{background:#ff3385}
+video{width:100%;border-radius:20px;margin-top:10px}
+footer{margin:40px;font-size:18px}
+
+.name-love{
+    margin:30px 0;
+    font-size:48px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+.name{
+    animation:glow 2s infinite alternate;
+}
+.riya{ color:#ffb3d9; }
+.saurabh{ color:#b3e5ff; }
+.heart-mid{
+    margin:0 15px;
+    animation:beat 1s infinite;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px currentColor;}
+    to{text-shadow:0 0 30px currentColor;}
+}
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.4)}
+}
+@keyframes floatUp{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(120vh);
+        opacity:0;
+    }
+}
+
+
+@keyframes revealPhoto{
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* LOVE STORY */
+.love-story{
+    margin-top:30px;
+}
+
+/* Title */
+.love-title{
+    font-size:36px;
+    font-weight:900;
+    margin-bottom:25px;
+    animation:fadeDown 1.5s forwards;
+}
+.love-title span{
+    background:linear-gradient(45deg,#ff9ad5,#ffd700,#9ad7ff);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 25px rgba(255,105,180,0.8);
+}
+.divider{
+    margin:0 15px;
+    animation:beat 1s infinite;
+}
+
+/* Row */
+.love-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+}
+
+/* Circle photo container */
+.photo-circle{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(255,20,147,0.8);
+    opacity:0;
+    transform:scale(0.5);
+    animation:circleReveal 1.5s forwards;
+}
+
+/* Image inside circle */
+.photo-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Middle heart */
+.love-mid{
+    font-size:42px;
+    animation:pulse 1.2s infinite;
+}
+
+/* Animations */
+@keyframes circleReveal{
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.5)}
+}
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-30px)}
+    to{opacity:1; transform:translateY(0)}
+}
+/* S² ❤️ R² SPECIAL STYLE */
+.love-title{
+    font-size:60px;
+    font-weight:900;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    animation:fadeDown 1.5s forwards;
+}
+
+.love-title span{
+    background:linear-gradient(45deg,#ff9ad5,#ffd700,#9ad7ff);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 30px rgba(255,105,180,0.9);
+    animation:glow 2s infinite alternate;
+}
+
+/* Superscript size */
+.love-title sup{
+    font-size:30px;
+    vertical-align:super;
+}
+
+/* ❤️ RED HEART BETWEEN S² & R² */
+.divider{
+    font-size:60px;
+    color:red;                /* ❤️ RED */
+    background:none;          /* gradient hata diya */
+    -webkit-background-clip:initial;
+    text-shadow:0 0 25px rgb(165, 69, 69); /* glow */
+    animation:heartBeat 1s infinite;
+}
+
+/* Heart beat animation */
+@keyframes heartBeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.5)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<script>
+for(let i=0;i<35;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDuration=4+Math.random()*6+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<!-- LOGIN -->
+<div class="login" id="loginBox">
+    <h1 class="sr">SR</h1>
+    <input id="uid" placeholder="ID">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="loginUser()">Enter Love ❤️</button>
+</div>
+
+
+<!-- MAIN -->
+<div id="mainBox" class="hidden">
+
+    <div class="name-love">
+    <span class="name riya">Riya</span>
+    <span class="heart-mid">❤️</span>
+    <span class="name saurabh">Saurabh</span>
+</div>
+
+
+<h1 class="sr">SR</h1>
+<h3>Shah ❤️ Raj</h3>
+
+<div class="box">
+    <p>
+    I love you Riya 💞<br>
+    You are my precious gift from God in my critical time.<br>
+    I will always keep you like a priceless diamond 💎<br>
+    My babes, my jaanu — I love you so much ❤️
+    </p>
+</div>
+
+<!-- PROPOSAL -->
+<div class="box">
+    <h2>💍 Proposal</h2>
+    <p>Tap and read carefully ❤️</p>
+    <button onclick="showProposal()">Surprise 💖</button>
+
+    <div id="proposalBox" class="hidden">
+        <h2>Will you be mine forever? 💍❤️</h2>
+        <button onclick="yesLove()">YES 😍</button>
+        <button onclick="noLove()">NO 🙈</button>
+        <h3 id="proposalResult"></h3>
+    </div>
+</div>
+
+
+<!-- MOVIE -->
+<div class="box">
+    <h2>🎬 Watch Movie Together</h2>
+    <video id="movie" controls preload="metadata">
+        <source src="Scam 1992 movie.mp4 - Copy.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+    <p style="font-size:14px;opacity:.8">
+        Play the same movie and feel together ❤️
+    </p>
+</div>
+
+<!-- LOVE STORY REVEAL -->
+<div class="box">
+    <h2>💖 Our Love Story</h2>
+    <button onclick="revealLove()">Reveal Our Love Story 💌</button>
+
+    <div id="loveStory" class="hidden love-story">
+
+        <div class="love-title">
+    <span>S<sup>2</sup></span>
+    <span class="divider">❤️</span>
+    <span>R<sup>2</sup></span>
+</div>
+
+
+
+        <div class="love-row">
+            <div class="photo-circle">
+                <img src="SR.jpeg">
+            </div>
+
+            <div class="love-mid">💖</div>
+
+            <div class="photo-circle">
+                <img src="SRRS.jpeg">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<audio id="loveSong" src="TUMHARE THEE.mpeg.mp3"></audio>
+
+
+<!-- MUSIC -->
+<div class="box">
+    <h2>🎵 Romantic Background Music</h2>
+    <button onclick="playMusic()">Play 💕</button>
+    <button onclick="pauseMusic()">Pause 🔇</button>
+</div>
+
+
+<!-- VIDEO CALL -->
+<div class="box">
+    <h2>📹 Real Video Call</h2>
+    <video id="local" autoplay muted></video>
+    <video id="remote" autoplay></video>
+    <button onclick="startCall()">Start Call</button>
+</div>
+
+<!-- CAMERA -->
+<div class="box">
+    <h2>📸 Love Camera</h2>
+    <video id="cam" autoplay playsinline></video><br>
+    <button onclick="camStart('user')">Selfie 🤳</button>
+    <button onclick="camStart('environment')">Back 📷</button>
+    <button onclick="emoji('❤️')">❤️</button>
+    <button onclick="emoji('😘')">😘</button>
+    <button onclick="emoji('💎')">💎</button>
+    <button onclick="snap()">Capture</button>
+    <canvas id="cv" class="hidden"></canvas>
+    <img id="photo">
+</div>
+
+<footer>
+Your Forever Love ❤️
+</footer>
+
+</div>
+
+<audio id="music" src="" loop></audio>
+
+<script>
+/* ========== LOGIN ========== */
+function loginUser(){
+    const id = document.getElementById("uid").value;
+    const pw = document.getElementById("pass").value;
+
+    if(id === "SR" && pw === "SRRS"){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("mainBox").classList.remove("hidden");
+    } else {
+        alert("❌ Wrong ID or Password");
+    }
+}
+
+/* ========== PROPOSAL ========== */
+function showProposal(){
+    document.getElementById("proposalBox").classList.remove("hidden");
+}
+function yesLove(){
+    document.getElementById("proposalResult").innerHTML =
+    "She said YES 💖😭<br>Riya & Saurabh Forever ♾️❤️";
+
+    // 💕 AUTO PLAY MUSIC ON YES
+    bgMusic.volume = 0.5;
+    bgMusic.play();
+
+    // 💖 Heart animation
+    for(let i=0;i<30;i++){
+        setTimeout(()=>{
+            let h=document.createElement("div");
+            h.innerHTML="💖";
+            h.style.position="fixed";
+            h.style.left=Math.random()*100+"%";
+            h.style.bottom="0";
+            h.style.fontSize="22px";
+            h.style.animation="floatUp 4s linear";
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(),4000);
+        },i*100);
+    }
+}
+
+
+function noLove(){
+    document.getElementById("proposalResult").innerHTML =
+    "No option disabled 🙃❤️<br>You are mine forever!";
+}
+
+/* ========== MUSIC ========== */
+const bgMusic = document.getElementById("music");
+
+function playMusic(){
+    bgMusic.volume = 0.4;
+    bgMusic.play();
+}
+function pauseMusic(){
+    bgMusic.pause();
+}
+
+/* ========== CAMERA ========== */
+let camStream;
+async function camStart(mode){
+    if(camStream) camStream.getTracks().forEach(t=>t.stop());
+    camStream = await navigator.mediaDevices.getUserMedia({
+        video:{facingMode:mode}
+    });
+    document.getElementById("cam").srcObject = camStream;
+}
+let currentEmoji="";
+function emoji(e){ currentEmoji = e; }
+function snap(){
+    const video = document.getElementById("cam");
+    const canvas = document.getElementById("cv");
+    const img = document.getElementById("photo");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video,0,0);
+    ctx.font="80px serif";
+    ctx.fillText(currentEmoji,50,100);
+    img.src = canvas.toDataURL("image/png");
+}
+function loveRain(){
+    const el = document.createElement("div");
+    el.innerHTML = Math.random()>0.5 ? "❤️" : "🌸";
+    el.style.position="fixed";
+    el.style.left=Math.random()*100+"%";
+    el.style.top="-30px";
+    el.style.fontSize="24px";
+    el.style.animation="fall 6s linear";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+}
+setInterval(loveRain,300);
+
+function revealLove(){
+    // 🔇 Pause background music
+    bgMusic.pause();
+
+    // ❤️ Show photos
+    const box = document.getElementById("loveStory");
+    box.classList.remove("hidden");
+
+    // 🎵 Play love story song
+    const song = document.getElementById("loveSong");
+    song.volume = 0.6;
+    song.play();
+}
+
+
+/* ========== FIREBASE & VIDEO CALL (TEMP OFF) ==========
+Uncomment ONLY after real Firebase config
+========================================================
+firebase.initializeApp({
+  apiKey:"REAL_KEY",
+  authDomain:"REAL_DOMAIN",
+  databaseURL:"REAL_DB",
+  projectId:"REAL_ID"
+});
+*/
+</script>
+
+</body>
+</html>
